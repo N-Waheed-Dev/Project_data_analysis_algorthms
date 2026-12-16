@@ -1,0 +1,59 @@
+feature,rfe_rank,selected
+Contract_two year,1,True
+DeviceProtection_no internet service,1,True
+HasInternet,1,True
+InternetService_dsl,1,True
+InternetService_fiber optic,1,True
+MonthlyCharges,1,True
+MultipleLines_no,1,True
+MultipleLines_no phone service,1,True
+StreamingMovies_no,1,True
+StreamingMovies_no internet service,1,True
+StreamingTV_no,1,True
+StreamingTV_no internet service,1,True
+TechSupport_no internet service,1,True
+TenureGroup_49+,1,True
+tenure,1,True
+PaperlessBilling_no,2,False
+IsLongContract,3,False
+OnlineBackup_no internet service,4,False
+OnlineSecurity_no internet service,5,False
+TenureGroup_13-24,6,False
+InternetService_no,7,False
+Contract_one year,8,False
+Dependents_yes,9,False
+HasTechSupportOrSecurity,10,False
+TotalCharges,11,False
+PaymentMethod_mailed check,12,False
+HasAutoPay,13,False
+StreamingMovies_yes,14,False
+PhoneService_no,15,False
+PhoneService_yes,16,False
+StreamingTV_yes,17,False
+SeniorCitizen_0,18,False
+OnlineBackup_yes,19,False
+MultipleLines_yes,20,False
+ServiceCount,21,False
+gender_female,22,False
+gender_male,23,False
+Partner_no,24,False
+Partner_yes,25,False
+OnlineSecurity_yes,26,False
+TechSupport_yes,27,False
+TenureGroup_25-48,28,False
+Contract_month-to-month,29,False
+PaymentMethod_credit card (automatic),30,False
+PaymentMethod_bank transfer (automatic),31,False
+TenureGroup_0-12,32,False
+OnlineBackup_no,33,False
+PaperlessAndElectronic,34,False
+OnlineSecurity_no,35,False
+PaymentMethod_electronic check,36,False
+SeniorCitizen_1,37,False
+PaperlessBilling_yes,38,False
+DeviceProtection_yes,39,False
+TechSupport_no,40,False
+AvgMonthlySpend,41,False
+Dependents_no,42,False
+ChargeGrowthRatio,43,False
+DeviceProtection_no,44,False

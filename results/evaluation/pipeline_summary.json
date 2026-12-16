@@ -1,0 +1,638 @@
+{
+  "wrangling": {
+    "before_cleaning": {
+      "shape": [
+        7043,
+        21
+      ],
+      "dtypes": {
+        "customerID": "str",
+        "gender": "str",
+        "SeniorCitizen": "int64",
+        "Partner": "str",
+        "Dependents": "str",
+        "tenure": "int64",
+        "PhoneService": "str",
+        "MultipleLines": "str",
+        "InternetService": "str",
+        "OnlineSecurity": "str",
+        "OnlineBackup": "str",
+        "DeviceProtection": "str",
+        "TechSupport": "str",
+        "StreamingTV": "str",
+        "StreamingMovies": "str",
+        "Contract": "str",
+        "PaperlessBilling": "str",
+        "PaymentMethod": "str",
+        "MonthlyCharges": "float64",
+        "TotalCharges": "str",
+        "Churn": "str"
+      },
+      "raw_explicit_nulls": {
+        "customerID": 0,
+        "gender": 0,
+        "SeniorCitizen": 0,
+        "Partner": 0,
+        "Dependents": 0,
+        "tenure": 0,
+        "PhoneService": 0,
+        "MultipleLines": 0,
+        "InternetService": 0,
+        "OnlineSecurity": 0,
+        "OnlineBackup": 0,
+        "DeviceProtection": 0,
+        "TechSupport": 0,
+        "StreamingTV": 0,
+        "StreamingMovies": 0,
+        "Contract": 0,
+        "PaperlessBilling": 0,
+        "PaymentMethod": 0,
+        "MonthlyCharges": 0,
+        "TotalCharges": 0,
+        "Churn": 0
+      },
+      "raw_exact_duplicates": 0,
+      "unique_customer_ids": 7043,
+      "total_charges_whitespace_count": 11,
+      "numeric_summary_raw": {
+        "tenure": {
+          "count": 7043.0,
+          "mean": 32.3711,
+          "std": 24.5595,
+          "min": 0.0,
+          "25%": 9.0,
+          "50%": 29.0,
+          "75%": 55.0,
+          "max": 72.0
+        },
+        "MonthlyCharges": {
+          "count": 7043.0,
+          "mean": 64.7617,
+          "std": 30.09,
+          "min": 18.25,
+          "25%": 35.5,
+          "50%": 70.35,
+          "75%": 89.85,
+          "max": 118.75
+        }
+      }
+    },
+    "missing_value_treatment": {
+      "coerced_total_charges_nulls": 11,
+      "all_coerced_nulls_have_zero_tenure": true,
+      "formula_used": "TotalCharges = tenure * MonthlyCharges",
+      "remaining_nulls": 0
+    },
+    "duplicate_analysis": {
+      "exact_row_duplicates_raw": 0,
+      "duplicate_customer_ids": 0,
+      "feature_profile_collisions_without_id": 22,
+      "treatment_decision": "Retained all 7,043 rows because every row has a unique customerID; the 22 identical feature profiles represent distinct month-1 basic-plan subscribers."
+    },
+    "outlier_analysis": {
+      "method": "1.5 * IQR and |Z| > 3 on continuous numeric features only",
+      "total_iqr_outliers_found": 0,
+      "capping_applied": false,
+      "justification": "Zero outliers detected across tenure, MonthlyCharges, and TotalCharges; SeniorCitizen (binary 0/1) is categorical and excluded from IQR capping.",
+      "per_column": [
+        {
+          "column": "tenure",
+          "q1": 9.0,
+          "q3": 55.0,
+          "iqr": 46.0,
+          "lower_fence": -60.0,
+          "upper_fence": 124.0,
+          "iqr_outlier_count": 0,
+          "zscore_gt3_count": 0
+        },
+        {
+          "column": "MonthlyCharges",
+          "q1": 35.5,
+          "q3": 89.85,
+          "iqr": 54.35,
+          "lower_fence": -46.025,
+          "upper_fence": 171.375,
+          "iqr_outlier_count": 0,
+          "zscore_gt3_count": 0
+        },
+        {
+          "column": "TotalCharges",
+          "q1": 398.55,
+          "q3": 3786.6,
+          "iqr": 3388.05,
+          "lower_fence": -4683.525,
+          "upper_fence": 8868.675,
+          "iqr_outlier_count": 0,
+          "zscore_gt3_count": 0
+        }
+      ]
+    },
+    "consistency_checks": {
+      "negative_tenure_count": 0,
+      "nonpositive_monthly_charges_count": 0,
+      "negative_total_charges_count": 0,
+      "zero_tenure_nonzero_total_count": 0,
+      "no_phone_mismatch_count": 0,
+      "no_internet_addon_mismatch_count": 0,
+      "invalid_churn_values": 0,
+      "senior_citizen_values": [
+        "0",
+        "1"
+      ],
+      "all_checks_passed": true
+    },
+    "after_cleaning": {
+      "shape": [
+        7043,
+        20
+      ],
+      "dtypes": {
+        "gender": "str",
+        "SeniorCitizen": "str",
+        "Partner": "str",
+        "Dependents": "str",
+        "tenure": "int64",
+        "PhoneService": "str",
+        "MultipleLines": "str",
+        "InternetService": "str",
+        "OnlineSecurity": "str",
+        "OnlineBackup": "str",
+        "DeviceProtection": "str",
+        "TechSupport": "str",
+        "StreamingTV": "str",
+        "StreamingMovies": "str",
+        "Contract": "str",
+        "PaperlessBilling": "str",
+        "PaymentMethod": "str",
+        "MonthlyCharges": "float64",
+        "TotalCharges": "float64",
+        "Churn": "int64"
+      },
+      "total_missing_values": 0,
+      "exact_duplicates_with_id_removed": 22,
+      "senior_citizen_counts": {
+        "0": 5901,
+        "1": 1142
+      },
+      "churn_counts": {
+        "0": 5174,
+        "1": 1869
+      },
+      "churn_rate_pct": 26.537,
+      "numeric_summary_clean": {
+        "tenure": {
+          "count": 7043.0,
+          "mean": 32.3711,
+          "std": 24.5595,
+          "min": 0.0,
+          "25%": 9.0,
+          "50%": 29.0,
+          "75%": 55.0,
+          "max": 72.0
+        },
+        "MonthlyCharges": {
+          "count": 7043.0,
+          "mean": 64.7617,
+          "std": 30.09,
+          "min": 18.25,
+          "25%": 35.5,
+          "50%": 70.35,
+          "75%": 89.85,
+          "max": 118.75
+        },
+        "TotalCharges": {
+          "count": 7043.0,
+          "mean": 2279.7343,
+          "std": 2266.7945,
+          "min": 0.0,
+          "25%": 398.55,
+          "50%": 1394.55,
+          "75%": 3786.6,
+          "max": 8684.8
+        }
+      }
+    }
+  },
+  "feature_engineering": {
+    "TenureGroup": {
+      "dtype": "str",
+      "null_count": 0,
+      "n_unique": 4,
+      "is_constant": false,
+      "value_counts": {
+        "49+": 2239,
+        "0-12": 2186,
+        "25-48": 1594,
+        "13-24": 1024
+      }
+    },
+    "AvgMonthlySpend": {
+      "dtype": "float64",
+      "null_count": 0,
+      "n_unique": 6542,
+      "is_constant": false,
+      "min": 13.775,
+      "mean": 64.7629,
+      "max": 121.4,
+      "sum": 456125.1483,
+      "corr_with_churn": 0.1925
+    },
+    "IsLongContract": {
+      "dtype": "int64",
+      "null_count": 0,
+      "n_unique": 2,
+      "is_constant": false,
+      "min": 0.0,
+      "mean": 0.4498,
+      "max": 1.0,
+      "sum": 3168.0,
+      "corr_with_churn": -0.4051
+    },
+    "PaperlessAndElectronic": {
+      "dtype": "int64",
+      "null_count": 0,
+      "n_unique": 2,
+      "is_constant": false,
+      "min": 0.0,
+      "mean": 0.2473,
+      "max": 1.0,
+      "sum": 1742.0,
+      "corr_with_churn": 0.3016
+    },
+    "HasTechSupportOrSecurity": {
+      "dtype": "int64",
+      "null_count": 0,
+      "n_unique": 2,
+      "is_constant": false,
+      "min": 0.0,
+      "mean": 0.4208,
+      "max": 1.0,
+      "sum": 2964.0,
+      "corr_with_churn": -0.1827
+    },
+    "ServiceCount": {
+      "dtype": "int64",
+      "null_count": 0,
+      "n_unique": 7,
+      "is_constant": false,
+      "min": 0.0,
+      "mean": 2.0379,
+      "max": 6.0,
+      "sum": 14353.0,
+      "corr_with_churn": -0.0877
+    },
+    "HasInternet": {
+      "dtype": "int64",
+      "null_count": 0,
+      "n_unique": 2,
+      "is_constant": false,
+      "min": 0.0,
+      "mean": 0.7833,
+      "max": 1.0,
+      "sum": 5517.0,
+      "corr_with_churn": 0.2279
+    },
+    "HasAutoPay": {
+      "dtype": "int64",
+      "null_count": 0,
+      "n_unique": 2,
+      "is_constant": false,
+      "min": 0.0,
+      "mean": 0.4353,
+      "max": 1.0,
+      "sum": 3066.0,
+      "corr_with_churn": -0.2099
+    },
+    "ChargeGrowthRatio": {
+      "dtype": "float64",
+      "null_count": 0,
+      "n_unique": 1909,
+      "is_constant": false,
+      "min": 0.6355,
+      "mean": 1.0023,
+      "max": 1.4506,
+      "sum": 7059.2485,
+      "corr_with_churn": 0.0117
+    }
+  },
+  "feature_selection": {
+    "split_shapes": {
+      "X_train": [
+        5634,
+        28
+      ],
+      "X_test": [
+        1409,
+        28
+      ],
+      "X_train_encoded": [
+        5634,
+        58
+      ]
+    },
+    "collinear_pairs": [
+      {
+        "feature_1": "MonthlyCharges",
+        "feature_2": "AvgMonthlySpend",
+        "pearson_r": 0.9963
+      }
+    ],
+    "pre_prune_selected": [
+      "Contract_two year",
+      "InternetService_fiber optic",
+      "TenureGroup_49+",
+      "IsLongContract",
+      "OnlineSecurity_no",
+      "PaperlessAndElectronic",
+      "PaymentMethod_electronic check",
+      "StreamingTV_no internet service",
+      "TechSupport_no",
+      "TenureGroup_0-12",
+      "tenure",
+      "Contract_month-to-month",
+      "DeviceProtection_no internet service",
+      "HasInternet",
+      "MultipleLines_no",
+      "MultipleLines_no phone service",
+      "OnlineBackup_no",
+      "StreamingMovies_no internet service",
+      "TechSupport_no internet service"
+    ],
+    "final_selected_features": [
+      "Contract_two year",
+      "InternetService_fiber optic",
+      "OnlineSecurity_no",
+      "PaperlessAndElectronic",
+      "PaymentMethod_electronic check",
+      "TechSupport_no",
+      "tenure",
+      "Contract_month-to-month",
+      "HasInternet",
+      "MultipleLines_no",
+      "MultipleLines_no phone service",
+      "OnlineBackup_no"
+    ],
+    "dropped_collinear_log": [
+      {
+        "feature": "StreamingTV_no internet service",
+        "reason": "Redundant clone of InternetService_no / HasInternet"
+      },
+      {
+        "feature": "DeviceProtection_no internet service",
+        "reason": "Redundant clone of InternetService_no / HasInternet"
+      },
+      {
+        "feature": "StreamingMovies_no internet service",
+        "reason": "Redundant clone of InternetService_no / HasInternet"
+      },
+      {
+        "feature": "TechSupport_no internet service",
+        "reason": "Redundant clone of InternetService_no / HasInternet"
+      },
+      {
+        "feature": "TenureGroup_49+",
+        "reason": "Discretized bin superseded by continuous tenure"
+      },
+      {
+        "feature": "TenureGroup_0-12",
+        "reason": "Discretized bin superseded by continuous tenure"
+      },
+      {
+        "feature": "IsLongContract",
+        "reason": "|r| > 0.85 with Contract_month-to-month (r=1.0000)"
+      }
+    ],
+    "model_validation": {
+      "full_feature_count": 58,
+      "selected_feature_count": 12,
+      "condition_number_before_pruning": 4.053373533616934e+16,
+      "condition_number_after_pruning": 4.62,
+      "max_vif_after_pruning": 3.003,
+      "full_model": {
+        "roc_auc": 0.843,
+        "accuracy": 0.797,
+        "precision": 0.6477,
+        "recall": 0.516,
+        "f1": 0.5744
+      },
+      "consensus_model": {
+        "roc_auc": 0.8384,
+        "accuracy": 0.7956,
+        "precision": 0.6405,
+        "recall": 0.5241,
+        "f1": 0.5765,
+        "cv5_roc_auc_mean": 0.8419,
+        "cv5_roc_auc_std": 0.011
+      },
+      "oof_nested_5fold": {
+        "roc_auc": 0.8415,
+        "accuracy": 0.8019,
+        "precision": 0.6578,
+        "recall": 0.5286,
+        "f1": 0.5862,
+        "brier_score": 0.1371
+      }
+    }
+  },
+  "probability_analysis": {
+    "descriptive_probabilities": {
+      "P(Churn = 1)": "0.2654 (95% Wilson CI [0.2552, 0.2758])",
+      "P(Retained = 0)": "0.7346",
+      "P(Contract = Month-to-Month)": 0.5502,
+      "P(Internet = Fiber Optic)": 0.4396,
+      "P(Payment = Electronic Check)": 0.3358,
+      "P(Churn | Contract = Month-to-Month)": 0.4271,
+      "P(Churn | Contract = Two Year)": 0.0283,
+      "P(Churn | Internet = Fiber Optic)": 0.4189,
+      "P(Churn | Electronic Check & Paperless)": 0.4977,
+      "P(Churn | TechSupport = No)": 0.4164,
+      "P(Churn | TechSupport = Yes)": 0.1517
+    },
+    "normality_tests": {
+      "tenure": {
+        "n": 7043,
+        "skewness": 0.2395,
+        "kurtosis": -1.3872,
+        "dagostino_k2": 76258.5052,
+        "dagostino_p": 0.0,
+        "anderson_stat": 203.2355,
+        "anderson_p": 0.01,
+        "shapiro_n500_stat": 0.8983,
+        "shapiro_n500_p": 1.0195083690022108e-17,
+        "normal_at_0_05": false
+      },
+      "MonthlyCharges": {
+        "n": 7043,
+        "skewness": -0.2205,
+        "kurtosis": -1.2572,
+        "dagostino_k2": 11419.5288,
+        "dagostino_p": 0.0,
+        "anderson_stat": 170.5552,
+        "anderson_p": 0.01,
+        "shapiro_n500_stat": 0.9157,
+        "shapiro_n500_p": 4.496143101823945e-16,
+        "normal_at_0_05": false
+      },
+      "TotalCharges": {
+        "n": 7043,
+        "skewness": 0.963,
+        "kurtosis": -0.2293,
+        "dagostino_k2": 808.5952,
+        "dagostino_p": 2.6049140547884828e-176,
+        "anderson_stat": 346.638,
+        "anderson_p": 0.01,
+        "shapiro_n500_stat": 0.856,
+        "shapiro_n500_p": 5.425304464899423e-21,
+        "normal_at_0_05": false
+      }
+    }
+  },
+  "hypothesis_testing": {
+    "nonparametric_checks": {
+      "h1_mann_whitney_u": {
+        "U": 6003125.5,
+        "p": 3.311627651988585e-54
+      },
+      "h2_mann_whitney_u": {
+        "U": 2515538.0,
+        "p": 2.419635517951866e-208
+      },
+      "h7_levene": {
+        "F": 194.79367963039476,
+        "p": 4.5712882128728414e-83
+      },
+      "h7_kruskal_wallis": {
+        "H": 21.226197373559675,
+        "p": 2.4591770911541552e-05
+      },
+      "h8_spearman": {
+        "rho": -0.3670618566861082,
+        "p": 1.4046167699508416e-223
+      }
+    },
+    "tukey_contract_monthly_charges": {
+      "mean_month_to_month": 66.4,
+      "mean_one_year": 65.05,
+      "mean_two_year": 60.77,
+      "tukey_pvalues": [
+        [
+          1.0,
+          0.30561750489412354,
+          3.7647840400723e-10
+        ],
+        [
+          0.30561750489412354,
+          1.0,
+          0.0001868841215666439
+        ],
+        [
+          3.7647840400723e-10,
+          0.0001868841215666439,
+          1.0
+        ]
+      ]
+    }
+  },
+  "pca": {
+    "n_features_clean": 23,
+    "n_features_uncollapsed": 30,
+    "train_size": 5634,
+    "test_size": 1409,
+    "k_kaiser": 7,
+    "k_80_pct": 12,
+    "k_90_pct": 15,
+    "selected_cum_variance_pct": 82.47,
+    "test_cum_variance_selected_pct": 81.87,
+    "test_reconstruction_r2": 0.8186
+  },
+  "ml_comparison": [
+    {
+      "Model": "RandomForest_Tuned",
+      "Train_CV5_ROC_AUC": 0.8479,
+      "Test_ROC_AUC": 0.8459,
+      "Test_PR_AUC": 0.6566,
+      "Test_Accuracy": 0.802,
+      "Test_Precision": 0.669,
+      "Test_Recall": 0.5027,
+      "Test_F1": 0.574,
+      "Test_Brier": 0.1354
+    },
+    {
+      "Model": "GradientBoosting_Tuned",
+      "Train_CV5_ROC_AUC": 0.8491,
+      "Test_ROC_AUC": 0.8441,
+      "Test_PR_AUC": 0.6604,
+      "Test_Accuracy": 0.802,
+      "Test_Precision": 0.6667,
+      "Test_Recall": 0.508,
+      "Test_F1": 0.5766,
+      "Test_Brier": 0.1362
+    },
+    {
+      "Model": "RandomForest_Baseline",
+      "Train_CV5_ROC_AUC": 0.8479,
+      "Test_ROC_AUC": 0.8431,
+      "Test_PR_AUC": 0.6568,
+      "Test_Accuracy": 0.8041,
+      "Test_Precision": 0.669,
+      "Test_Recall": 0.5187,
+      "Test_F1": 0.5843,
+      "Test_Brier": 0.1363
+    },
+    {
+      "Model": "LogisticRegression_Full",
+      "Train_CV5_ROC_AUC": 0.8459,
+      "Test_ROC_AUC": 0.843,
+      "Test_PR_AUC": 0.6388,
+      "Test_Accuracy": 0.797,
+      "Test_Precision": 0.6477,
+      "Test_Recall": 0.516,
+      "Test_F1": 0.5744,
+      "Test_Brier": 0.1374
+    },
+    {
+      "Model": "GradientBoosting_Baseline",
+      "Train_CV5_ROC_AUC": 0.8481,
+      "Test_ROC_AUC": 0.843,
+      "Test_PR_AUC": 0.6509,
+      "Test_Accuracy": 0.8013,
+      "Test_Precision": 0.6643,
+      "Test_Recall": 0.508,
+      "Test_F1": 0.5758,
+      "Test_Brier": 0.1363
+    },
+    {
+      "Model": "LogisticRegression_Tuned",
+      "Train_CV5_ROC_AUC": 0.8459,
+      "Test_ROC_AUC": 0.8429,
+      "Test_PR_AUC": 0.638,
+      "Test_Accuracy": 0.7991,
+      "Test_Precision": 0.6532,
+      "Test_Recall": 0.5187,
+      "Test_F1": 0.5782,
+      "Test_Brier": 0.1374
+    },
+    {
+      "Model": "HistGradientBoosting_Baseline",
+      "Train_CV5_ROC_AUC": 0.8444,
+      "Test_ROC_AUC": 0.8389,
+      "Test_PR_AUC": 0.6508,
+      "Test_Accuracy": 0.7963,
+      "Test_Precision": 0.6495,
+      "Test_Recall": 0.5053,
+      "Test_F1": 0.5684,
+      "Test_Brier": 0.1374
+    },
+    {
+      "Model": "LogisticRegression_Consensus13",
+      "Train_CV5_ROC_AUC": 0.8419,
+      "Test_ROC_AUC": 0.8384,
+      "Test_PR_AUC": 0.632,
+      "Test_Accuracy": 0.7956,
+      "Test_Precision": 0.6405,
+      "Test_Recall": 0.5241,
+      "Test_F1": 0.5765,
+      "Test_Brier": 0.1392
+    }
+  ]
+}

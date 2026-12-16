@@ -1,0 +1,59 @@
+feature,coef,abs_coef,selected
+tenure,-0.8923,0.8923,True
+InternetService_fiber optic,0.8737,0.8737,True
+Contract_two year,-0.6984,0.6984,True
+IsLongContract,-0.3758,0.3758,True
+TenureGroup_49+,0.35,0.35,True
+MultipleLines_no,-0.3472,0.3472,True
+PaperlessBilling_no,-0.2724,0.2724,True
+StreamingTV_yes,0.2682,0.2682,True
+StreamingMovies_yes,0.2625,0.2625,True
+HasInternet,0.2562,0.2562,True
+TenureGroup_13-24,-0.242,0.242,True
+HasTechSupportOrSecurity,-0.1979,0.1979,True
+Dependents_no,0.1753,0.1753,True
+PaymentMethod_electronic check,0.1556,0.1556,True
+TenureGroup_0-12,0.144,0.144,True
+OnlineBackup_no,0.134,0.134,True
+SeniorCitizen_0,-0.1304,0.1304,True
+OnlineSecurity_no,0.1031,0.1031,True
+PaperlessAndElectronic,0.0915,0.0915,True
+TenureGroup_25-48,-0.0749,0.0749,True
+TotalCharges,0.0586,0.0586,True
+PhoneService_no,0.0501,0.0501,True
+HasAutoPay,-0.0359,0.0359,True
+TechSupport_no,0.0326,0.0326,True
+MultipleLines_no phone service,0.0028,0.0028,True
+ChargeGrowthRatio,-0.0013,0.0013,True
+InternetService_dsl,0.0,0.0,False
+MultipleLines_yes,0.0,0.0,False
+Dependents_yes,-0.0,0.0,False
+PhoneService_yes,-0.0,0.0,False
+gender_male,0.0,0.0,False
+SeniorCitizen_1,0.0,0.0,False
+Partner_no,0.0,0.0,False
+Partner_yes,0.0,0.0,False
+gender_female,0.0,0.0,False
+MonthlyCharges,0.0,0.0,False
+AvgMonthlySpend,0.0,0.0,False
+ServiceCount,0.0,0.0,False
+OnlineSecurity_yes,0.0,0.0,False
+OnlineBackup_no internet service,0.0,0.0,False
+OnlineSecurity_no internet service,0.0,0.0,False
+InternetService_no,0.0,0.0,False
+StreamingTV_no internet service,0.0,0.0,False
+StreamingTV_no,0.0,0.0,False
+TechSupport_yes,0.0,0.0,False
+TechSupport_no internet service,0.0,0.0,False
+DeviceProtection_no internet service,0.0,0.0,False
+DeviceProtection_yes,0.0,0.0,False
+OnlineBackup_yes,0.0,0.0,False
+DeviceProtection_no,0.0,0.0,False
+PaperlessBilling_yes,0.0,0.0,False
+Contract_one year,0.0,0.0,False
+StreamingMovies_no internet service,0.0,0.0,False
+Contract_month-to-month,0.0,0.0,False
+StreamingMovies_no,0.0,0.0,False
+PaymentMethod_mailed check,0.0,0.0,False
+PaymentMethod_bank transfer (automatic),0.0,0.0,False
+PaymentMethod_credit card (automatic),0.0,0.0,False

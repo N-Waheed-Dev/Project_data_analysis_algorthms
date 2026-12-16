@@ -1,0 +1,59 @@
+feature,Pearson_Corr,Chi2,RFE,L1_LogReg,votes,final_selected
+Contract_two year,True,True,True,True,4,True
+InternetService_fiber optic,True,True,True,True,4,True
+TenureGroup_49+,True,True,True,True,4,False
+IsLongContract,True,True,False,True,3,False
+OnlineSecurity_no,True,True,False,True,3,True
+PaperlessAndElectronic,True,True,False,True,3,True
+PaymentMethod_electronic check,True,True,False,True,3,True
+StreamingTV_no internet service,True,True,True,False,3,False
+TechSupport_no,True,True,False,True,3,True
+TenureGroup_0-12,True,True,False,True,3,False
+tenure,True,False,True,True,3,True
+Contract_month-to-month,True,True,False,False,2,True
+DeviceProtection_no internet service,False,True,True,False,2,False
+HasInternet,False,False,True,True,2,True
+MultipleLines_no,False,False,True,True,2,True
+MultipleLines_no phone service,False,False,True,True,2,True
+OnlineBackup_no,True,False,False,True,2,True
+StreamingMovies_no internet service,False,True,True,False,2,False
+TechSupport_no internet service,False,True,True,False,2,False
+ChargeGrowthRatio,False,False,False,True,1,False
+Dependents_no,False,False,False,True,1,False
+DeviceProtection_no,True,False,False,False,1,False
+HasAutoPay,False,False,False,True,1,False
+HasTechSupportOrSecurity,False,False,False,True,1,False
+InternetService_dsl,False,False,True,False,1,False
+MonthlyCharges,False,False,True,False,1,False
+OnlineBackup_no internet service,False,True,False,False,1,False
+OnlineSecurity_no internet service,True,False,False,False,1,False
+PaperlessBilling_no,False,False,False,True,1,False
+PhoneService_no,False,False,False,True,1,False
+SeniorCitizen_0,False,False,False,True,1,False
+StreamingMovies_no,False,False,True,False,1,False
+StreamingMovies_yes,False,False,False,True,1,False
+StreamingTV_no,False,False,True,False,1,False
+StreamingTV_yes,False,False,False,True,1,False
+TenureGroup_13-24,False,False,False,True,1,False
+TenureGroup_25-48,False,False,False,True,1,False
+TotalCharges,False,False,False,True,1,False
+AvgMonthlySpend,False,False,False,False,0,False
+Contract_one year,False,False,False,False,0,False
+Dependents_yes,False,False,False,False,0,False
+DeviceProtection_yes,False,False,False,False,0,False
+InternetService_no,False,False,False,False,0,False
+MultipleLines_yes,False,False,False,False,0,False
+OnlineBackup_yes,False,False,False,False,0,False
+OnlineSecurity_yes,False,False,False,False,0,False
+PaperlessBilling_yes,False,False,False,False,0,False
+Partner_no,False,False,False,False,0,False
+Partner_yes,False,False,False,False,0,False
+PaymentMethod_bank transfer (automatic),False,False,False,False,0,False
+PaymentMethod_credit card (automatic),False,False,False,False,0,False
+PaymentMethod_mailed check,False,False,False,False,0,False
+PhoneService_yes,False,False,False,False,0,False
+SeniorCitizen_1,False,False,False,False,0,False
+ServiceCount,False,False,False,False,0,False
+TechSupport_yes,False,False,False,False,0,False
+gender_female,False,False,False,False,0,False
+gender_male,False,False,False,False,0,False

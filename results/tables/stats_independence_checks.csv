@@ -1,0 +1,7 @@
+Risk_Factor,P(A),P(Churn|A),Observed_P(A∩Churn),Expected_Indep_P(A)*P(Churn),Lift_Ratio
+Contract = Month-to-Month,0.5502,0.4271,0.235,0.146,1.609
+Internet = Fiber Optic,0.4396,0.4189,0.1842,0.1167,1.579
+Payment = Electronic Check,0.3358,0.4529,0.1521,0.0891,1.707
+TechSupport = No,0.4931,0.4164,0.2053,0.1309,1.569
+SeniorCitizen = Yes,0.1621,0.4168,0.0676,0.043,1.571
+Tenure <= 12 Months,0.3104,0.4744,0.1472,0.0824,1.788

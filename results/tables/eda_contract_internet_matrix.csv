@@ -1,0 +1,10 @@
+Contract,InternetService,Customers,Churned,Churn_Rate_Pct
+month-to-month,dsl,1223,394,32.22
+month-to-month,fiber optic,2128,1162,54.61
+month-to-month,no,524,99,18.89
+one year,dsl,570,53,9.3
+one year,fiber optic,539,104,19.29
+one year,no,364,9,2.47
+two year,dsl,628,12,1.91
+two year,fiber optic,429,31,7.23
+two year,no,638,5,0.78

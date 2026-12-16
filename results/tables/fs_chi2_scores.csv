@@ -1,0 +1,59 @@
+feature,chi2_score,p_value,selected
+IsLongContract,512.333,1.9707386341901738e-113,True
+Contract_month-to-month,418.1905,6.043611606438471e-93,True
+PaperlessAndElectronic,407.1687,1.5150569856214747e-90,True
+Contract_two year,390.4364,6.650945910042011e-87,True
+TenureGroup_0-12,385.0416,9.93905236508652e-86,True
+PaymentMethod_electronic check,357.8805,8.148919064565949e-80,True
+OnlineSecurity_no,340.3849,5.260845439762292e-76,True
+TechSupport_no,329.2158,1.4242869612142444e-73,True
+InternetService_fiber optic,308.0228,5.887715507208438e-69,True
+TenureGroup_49+,252.4476,7.600570671028301e-57,True
+OnlineSecurity_no internet service,231.6462,2.6082068981873888e-52,False
+StreamingMovies_no internet service,231.6462,2.6082068981873888e-52,True
+OnlineBackup_no internet service,231.6462,2.6082068981873888e-52,True
+DeviceProtection_no internet service,231.6462,2.6082068981873888e-52,True
+InternetService_no,231.6462,2.6082068981873888e-52,False
+StreamingTV_no internet service,231.6462,2.6082068981873888e-52,True
+TechSupport_no internet service,231.6462,2.6082068981873888e-52,True
+OnlineBackup_no,231.5512,2.7355949264760985e-52,False
+DeviceProtection_no,195.6401,1.8676998064385638e-44,False
+tenure,173.6277,1.1936847409591394e-39,False
+HasAutoPay,152.1711,5.813520879842205e-35,False
+Contract_one year,143.6811,4.1716432402629105e-33,False
+PaperlessBilling_no,130.5639,3.084460888654026e-30,False
+OnlineSecurity_yes,122.2495,2.035592126513719e-28,False
+Dependents_yes,110.9083,6.197087998456519e-26,False
+HasTechSupportOrSecurity,109.9395,1.0102939729562035e-25,False
+TechSupport_yes,109.4438,1.297279955907737e-25,False
+SeniorCitizen_1,99.9329,1.5764853849063233e-23,False
+PaperlessBilling_yes,90.2698,2.0780374569899808e-21,False
+PaymentMethod_credit card (automatic),83.9256,5.13744791465398e-20,False
+PaymentMethod_bank transfer (automatic),68.7266,1.1310271788984927e-16,False
+HasInternet,63.6241,1.5057660881208733e-15,False
+Partner_yes,61.6829,4.034622799438649e-15,False
+InternetService_dsl,61.1776,5.2150351481222765e-15,False
+Partner_no,57.9459,2.6943195968939033e-14,False
+StreamingMovies_no,56.8245,4.7649739920165724e-14,False
+TotalCharges,55.0144,1.1965299434327506e-13,False
+StreamingTV_no,49.3403,2.1519891862791985e-12,False
+Dependents_no,47.0835,6.802724573108051e-12,False
+MonthlyCharges,42.9763,5.5406851255760404e-11,False
+AvgMonthlySpend,36.4239,1.5874155970610988e-09,False
+PaymentMethod_mailed check,34.6817,3.882696045249883e-09,False
+TenureGroup_25-48,26.2875,2.941915656129949e-07,False
+OnlineBackup_yes,24.8404,6.227947951469124e-07,False
+SeniorCitizen_0,19.5032,1.004292439904e-05,False
+StreamingTV_yes,18.0301,2.174385555123352e-05,False
+DeviceProtection_yes,13.9978,0.00018302656166537874,False
+StreamingMovies_yes,13.9594,0.0001868036611874302,False
+ServiceCount,11.2019,0.0008171213897736682,False
+MultipleLines_yes,6.2138,0.012675780111697366,False
+MultipleLines_no,3.1296,0.07688164900518918,False
+TenureGroup_13-24,1.7998,0.17973602700390579,False
+PhoneService_no,1.6312,0.20153834393111292,False
+MultipleLines_no phone service,1.6312,0.20153834393111292,False
+PhoneService_yes,0.1797,0.6716551721668091,False
+gender_female,0.0138,0.9064639493273927,False
+gender_male,0.0137,0.9069913023332884,False
+ChargeGrowthRatio,0.0071,0.9328760644109587,False

@@ -1,0 +1,13 @@
+feature,vif
+PaymentMethod_electronic check,3.003
+PaperlessAndElectronic,2.907
+tenure,2.46
+Contract_month-to-month,2.386
+HasInternet,2.261
+InternetService_fiber optic,1.909
+Contract_two year,1.858
+TechSupport_no,1.749
+OnlineSecurity_no,1.716
+OnlineBackup_no,1.495
+MultipleLines_no phone service,1.465
+MultipleLines_no,1.444

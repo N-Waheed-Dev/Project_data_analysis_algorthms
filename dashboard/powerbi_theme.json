@@ -1,0 +1,118 @@
+{
+  "name": "Soft Rose Luxury",
+  "dataColors": [
+    "#B5546E",
+    "#7E3B4E",
+    "#D6455D",
+    "#1F9D68",
+    "#C98A2C",
+    "#D495A5",
+    "#8E5A6C",
+    "#5E2C3B"
+  ],
+  "background": "#FDF7F8",
+  "foreground": "#2B1921",
+  "foregroundNeutralSecondary": "#6E5660",
+  "foregroundNeutralTertiary": "#C9AEB8",
+  "backgroundLight": "#F7ECEF",
+  "backgroundNeutral": "#EBD8DE",
+  "tableAccent": "#B5546E",
+  "good": "#1F9D68",
+  "neutral": "#C98A2C",
+  "bad": "#D6455D",
+  "maximum": "#B5546E",
+  "center": "#D495A5",
+  "minimum": "#FDF7F8",
+  "hyperlink": "#7E3B4E",
+  "visitedHyperlink": "#5E2C3B",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "color": { "solid": { "color": "#FFFFFF" } },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": { "solid": { "color": "#EBD8DE" } },
+            "radius": 12
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontColor": { "solid": { "color": "#2B1921" } },
+            "fontFamily": "Segoe UI Semibold",
+            "fontSize": 13
+          }
+        ],
+        "visualHeader": [
+          {
+            "background": { "solid": { "color": "#FFFFFF" } },
+            "foreground": { "solid": { "color": "#7E3B4E" } },
+            "border": { "solid": { "color": "#EBD8DE" } }
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": { "solid": { "color": "#FDF7F8" } },
+            "transparency": 0
+          }
+        ],
+        "outspace": [
+          {
+            "color": { "solid": { "color": "#F7ECEF" } }
+          }
+        ]
+      }
+    },
+    "card": {
+      "*": {
+        "labels": [
+          {
+            "color": { "solid": { "color": "#B5546E" } },
+            "fontFamily": "Segoe UI Bold",
+            "fontSize": 26
+          }
+        ],
+        "categoryLabels": [
+          {
+            "color": { "solid": { "color": "#6E5660" } },
+            "fontFamily": "Segoe UI",
+            "fontSize": 11
+          }
+        ]
+      }
+    },
+    "slicer": {
+      "*": {
+        "header": [
+          {
+            "fontColor": { "solid": { "color": "#7E3B4E" } },
+            "fontFamily": "Segoe UI Semibold",
+            "fontSize": 11
+          }
+        ],
+        "items": [
+          {
+            "fontColor": { "solid": { "color": "#2B1921" } },
+            "background": { "solid": { "color": "#FFFFFF" } }
+          }
+        ]
+      }
+    },
+    "shape": {
+      "*": {
+        "background": [{ "show": false }],
+        "border": [{ "show": false }]
+      }
+    }
+  }
+}

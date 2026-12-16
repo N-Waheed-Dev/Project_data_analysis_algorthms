@@ -1,0 +1,85 @@
+// ============================================================================
+// Power BI DAX Measures for Telecom Customer Churn Analytics Dashboard
+// Target Table: dashboard_telco_churn (7,043 unique customers)
+// ============================================================================
+
+// --- Page 1: Executive Overview KPIs ---
+Total Customers = COUNTROWS(dashboard_telco_churn)
+
+Churned Customers =
+CALCULATE(
+    COUNTROWS(dashboard_telco_churn),
+    dashboard_telco_churn[Churn] = 1
+)
+
+Retained Customers =
+CALCULATE(
+    COUNTROWS(dashboard_telco_churn),
+    dashboard_telco_churn[Churn] = 0
+)
+
+Overall Churn Rate =
+DIVIDE([Churned Customers], [Total Customers], 0)
+
+Customer Retention Rate =
+1 - [Overall Churn Rate]
+
+Average Monthly Charges =
+AVERAGE(dashboard_telco_churn[MonthlyCharges])
+
+Average Tenure Months =
+AVERAGE(dashboard_telco_churn[tenure])
+
+Total Monthly Revenue =
+SUM(dashboard_telco_churn[MonthlyCharges])
+
+Monthly Revenue at Risk =
+CALCULATE(
+    SUM(dashboard_telco_churn[MonthlyCharges]),
+    dashboard_telco_churn[Churn] = 1
+)
+
+// --- Page 2: Customer Behavior Measures ---
+Average Service Count =
+AVERAGE(dashboard_telco_churn[ServiceCount])
+
+Long Contract Share =
+DIVIDE(
+    CALCULATE(COUNTROWS(dashboard_telco_churn), dashboard_telco_churn[IsLongContract] = 1),
+    [Total Customers],
+    0
+)
+
+AutoPay Adoption Rate =
+DIVIDE(
+    CALCULATE(COUNTROWS(dashboard_telco_churn), dashboard_telco_churn[HasAutoPay] = 1),
+    [Total Customers],
+    0
+)
+
+Paperless Electronic Share =
+DIVIDE(
+    CALCULATE(COUNTROWS(dashboard_telco_churn), dashboard_telco_churn[PaperlessAndElectronic] = 1),
+    [Total Customers],
+    0
+)
+
+// --- Page 3: Churn Risk Analysis (Validated 5-Fold Logistic Regression OOF) ---
+Average Predicted Churn Probability =
+AVERAGE(dashboard_telco_churn[Predicted_Churn_Prob])
+
+High or Critical Risk Customers =
+CALCULATE(
+    COUNTROWS(dashboard_telco_churn),
+    dashboard_telco_churn[Risk_Tier] IN { "High Risk", "Critical Risk" }
+)
+
+High Risk Share =
+DIVIDE([High or Critical Risk Customers], [Total Customers], 0)
+
+Retained High Risk Opportunity Revenue =
+CALCULATE(
+    SUM(dashboard_telco_churn[MonthlyCharges]),
+    dashboard_telco_churn[Churn] = 0,
+    dashboard_telco_churn[Risk_Tier] IN { "High Risk", "Critical Risk" }
+)

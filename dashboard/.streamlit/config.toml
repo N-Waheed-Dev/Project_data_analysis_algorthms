@@ -1,0 +1,36 @@
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "light"
+primaryColor = "#B5546E"
+backgroundColor = "#FDF7F8"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#2B1921"
+linkColor = "#7E3B4E"
+borderColor = "#EBD8DE"
+codeBackgroundColor = "#F7ECEF"
+codeTextColor = "#7E3B4E"
+redColor = "#D6455D"
+greenColor = "#1F9D68"
+yellowColor = "#C98A2C"
+blueColor = "#7E3B4E"
+violetColor = "#B5546E"
+grayColor = "#6E5660"
+baseRadius = "medium"
+showWidgetBorder = true
+showSidebarBorder = true
+paddingTop = "1.5rem"
+paddingBottom = "2rem"
+chartCategoricalColors = ["#B5546E", "#7E3B4E", "#D6455D", "#1F9D68", "#C98A2C", "#D495A5", "#8E5A6C"]
+dataframeHeaderBackgroundColor = "#7E3B4E"
+dataframeHeaderTextColor = "#FFFFFF"
+dataframeBorderColor = "#EBD8DE"
+
+[theme.sidebar]
+backgroundColor = "#F7ECEF"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#2B1921"
+borderColor = "#EBD8DE"
+primaryColor = "#B5546E"
+linkColor = "#7E3B4E"
