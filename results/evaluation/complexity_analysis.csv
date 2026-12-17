@@ -1,8 +1,8 @@
 Stage / Algorithm,Time Complexity,Space Complexity,Scalability & Bottleneck
-Data Cleaning & Feature Engineering,O(n * d),O(n * d),Linear single-pass vectorized pandas/NumPy operations; scales easily to millions of rows.
-Pearson Correlation Ranking,O(n * p),O(p),Single pass per encoded feature p against binary target vector y.
-Chi-Square (SelectKBest),O(n * p),O(p),"Requires OHE non-negative [0, 1] matrix; instantaneous contingency sums."
-"RFE (Step=1, Logistic Regression)",O(p * k_iter * n * p),O(n * p),Quadratic in encoded feature count p; dominates feature selection runtime.
-L1 Regularized Logistic Regression (newton-cd),O(k_iter * n * p),O(n * p),Coordinate/Newton descent converges rapidly on sparse standardized designs.
+Data Cleaning & Feature Engineering,O(n * d),O(n * d),Linear single-pass vectorized operations on d=20->28 columns.
+Pearson Correlation Ranking (p_fs=58),O(n * p_fs),O(p_fs),Single pass per encoded feature on training matrix.
+Chi-Square SelectKBest (p_fs=58),O(n * p_fs),O(p_fs),Non-negative MinMax OHE matrix; instantaneous contingency sums.
+RFE Step=1 Logistic Regression (p_fs=58),O(p_fs * k_iter * n * p_fs),O(n * p_fs),Quadratic in encoded feature count p_fs; dominates selector runtime.
+L1 Regularized Logistic Regression (p_fs=58),O(k_iter * n * p_fs),O(n * p_fs),Sparse coordinate/Newton solver converges rapidly on standardized features.
 Iterative VIF Multicollinearity Pruning,O(d_drop * m^2 * n),O(n * m),Fits m OLS regressions per pruned feature; fast on m <= 30 candidate columns.
-PCA via Full SVD (sklearn),"O(min(n * p^2, n^2 * p))",O(n * p),"Exact SVD on 5,634 x 23 train matrix completes in milliseconds."
+PCA via Full SVD (collapsed p_pca=23),"O(min(n * p_pca^2, n^2 * p_pca))",O(n * p_pca),Operates on distinct 23-col collapsed representation (no overlapping clones).

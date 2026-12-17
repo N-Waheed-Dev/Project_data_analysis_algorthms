@@ -74,6 +74,16 @@
           "50%": 70.35,
           "75%": 89.85,
           "max": 118.75
+        },
+        "TotalCharges": {
+          "count": 7032.0,
+          "mean": 2283.3004,
+          "std": 2266.7714,
+          "min": 18.8,
+          "25%": 401.45,
+          "50%": 1397.475,
+          "75%": 3794.7375,
+          "max": 8684.8
         }
       }
     },
@@ -84,19 +94,25 @@
       "remaining_nulls": 0
     },
     "duplicate_analysis": {
-      "exact_row_duplicates_raw": 0,
+      "exact_full_row_duplicates_raw": 0,
       "duplicate_customer_ids": 0,
-      "feature_profile_collisions_without_id": 22,
-      "treatment_decision": "Retained all 7,043 rows because every row has a unique customerID; the 22 identical feature profiles represent distinct month-1 basic-plan subscribers."
+      "identical_feature_profiles_after_removing_id": 22,
+      "treatment_decision": "Retained all 7,043 rows because every raw record has a unique customerID; the 22 identical feature profiles after removing customerID represent valid distinct month-1 basic-plan subscribers."
     },
     "outlier_analysis": {
-      "method": "1.5 * IQR and |Z| > 3 on continuous numeric features only",
+      "method": "1.5 * IQR and |Z| > 3 evaluated independently before & after cleaning on continuous numeric columns",
+      "before_iqr_outliers_found": 0,
+      "after_iqr_outliers_found": 0,
       "total_iqr_outliers_found": 0,
+      "before_zscore_gt3_found": 0,
+      "after_zscore_gt3_found": 0,
       "capping_applied": false,
-      "justification": "Zero outliers detected across tenure, MonthlyCharges, and TotalCharges; SeniorCitizen (binary 0/1) is categorical and excluded from IQR capping.",
-      "per_column": [
+      "justification": "Both before-cleaning and after-cleaning diagnostics found 0 extreme observations (IQR and |Z|>3); SeniorCitizen (binary 0/1) is preserved as categorical and excluded from numeric outlier capping.",
+      "before_per_column": [
         {
+          "stage": "Before Cleaning (Coerced)",
           "column": "tenure",
+          "n_valid": 7043,
           "q1": 9.0,
           "q3": 55.0,
           "iqr": 46.0,
@@ -106,7 +122,9 @@
           "zscore_gt3_count": 0
         },
         {
+          "stage": "Before Cleaning (Coerced)",
           "column": "MonthlyCharges",
+          "n_valid": 7043,
           "q1": 35.5,
           "q3": 89.85,
           "iqr": 54.35,
@@ -116,7 +134,47 @@
           "zscore_gt3_count": 0
         },
         {
+          "stage": "Before Cleaning (Coerced)",
           "column": "TotalCharges",
+          "n_valid": 7032,
+          "q1": 401.45,
+          "q3": 3794.7375,
+          "iqr": 3393.2875,
+          "lower_fence": -4688.4813,
+          "upper_fence": 8884.6688,
+          "iqr_outlier_count": 0,
+          "zscore_gt3_count": 0
+        }
+      ],
+      "per_column": [
+        {
+          "stage": "After Cleaning",
+          "column": "tenure",
+          "n_valid": 7043,
+          "q1": 9.0,
+          "q3": 55.0,
+          "iqr": 46.0,
+          "lower_fence": -60.0,
+          "upper_fence": 124.0,
+          "iqr_outlier_count": 0,
+          "zscore_gt3_count": 0
+        },
+        {
+          "stage": "After Cleaning",
+          "column": "MonthlyCharges",
+          "n_valid": 7043,
+          "q1": 35.5,
+          "q3": 89.85,
+          "iqr": 54.35,
+          "lower_fence": -46.025,
+          "upper_fence": 171.375,
+          "iqr_outlier_count": 0,
+          "zscore_gt3_count": 0
+        },
+        {
+          "stage": "After Cleaning",
+          "column": "TotalCharges",
+          "n_valid": 7043,
           "q1": 398.55,
           "q3": 3786.6,
           "iqr": 3388.05,
@@ -169,7 +227,7 @@
         "Churn": "int64"
       },
       "total_missing_values": 0,
-      "exact_duplicates_with_id_removed": 22,
+      "identical_profiles_without_id": 22,
       "senior_citizen_counts": {
         "0": 5901,
         "1": 1142
@@ -231,6 +289,7 @@
       "null_count": 0,
       "n_unique": 6542,
       "is_constant": false,
+      "inf_count": 0,
       "min": 13.775,
       "mean": 64.7629,
       "max": 121.4,
@@ -242,6 +301,7 @@
       "null_count": 0,
       "n_unique": 2,
       "is_constant": false,
+      "inf_count": 0,
       "min": 0.0,
       "mean": 0.4498,
       "max": 1.0,
@@ -253,6 +313,7 @@
       "null_count": 0,
       "n_unique": 2,
       "is_constant": false,
+      "inf_count": 0,
       "min": 0.0,
       "mean": 0.2473,
       "max": 1.0,
@@ -264,6 +325,7 @@
       "null_count": 0,
       "n_unique": 2,
       "is_constant": false,
+      "inf_count": 0,
       "min": 0.0,
       "mean": 0.4208,
       "max": 1.0,
@@ -275,6 +337,7 @@
       "null_count": 0,
       "n_unique": 7,
       "is_constant": false,
+      "inf_count": 0,
       "min": 0.0,
       "mean": 2.0379,
       "max": 6.0,
@@ -286,6 +349,7 @@
       "null_count": 0,
       "n_unique": 2,
       "is_constant": false,
+      "inf_count": 0,
       "min": 0.0,
       "mean": 0.7833,
       "max": 1.0,
@@ -297,6 +361,7 @@
       "null_count": 0,
       "n_unique": 2,
       "is_constant": false,
+      "inf_count": 0,
       "min": 0.0,
       "mean": 0.4353,
       "max": 1.0,
@@ -308,6 +373,7 @@
       "null_count": 0,
       "n_unique": 1909,
       "is_constant": false,
+      "inf_count": 0,
       "min": 0.6355,
       "mean": 1.0023,
       "max": 1.4506,
@@ -316,6 +382,7 @@
     }
   },
   "feature_selection": {
+    "consensus_model_name": "Consensus Logistic Regression (12 Features)",
     "split_shapes": {
       "X_train": [
         5634,
@@ -436,8 +503,8 @@
   },
   "probability_analysis": {
     "descriptive_probabilities": {
-      "P(Churn = 1)": "0.2654 (95% Wilson CI [0.2552, 0.2758])",
-      "P(Retained = 0)": "0.7346",
+      "P(Churn)": "0.2654 (95% Wilson CI [0.2552, 0.2758])",
+      "P(Retained)": "0.7346 (95% Wilson CI [0.7242, 0.7448])",
       "P(Contract = Month-to-Month)": 0.5502,
       "P(Internet = Fiber Optic)": 0.4396,
       "P(Payment = Electronic Check)": 0.3358,
@@ -455,10 +522,15 @@
         "kurtosis": -1.3872,
         "dagostino_k2": 76258.5052,
         "dagostino_p": 0.0,
+        "dagostino_p_fmt": "< 1e-300",
         "anderson_stat": 203.2355,
-        "anderson_p": 0.01,
+        "anderson_crit_5pct": 0.752,
+        "anderson_crit_1pct": 1.035,
+        "anderson_pvalue": 0.01,
+        "anderson_summary": "Reject H0 (0.010000; crit_5%=0.752)",
         "shapiro_n500_stat": 0.8983,
         "shapiro_n500_p": 1.0195083690022108e-17,
+        "shapiro_p_fmt": "1.02e-17",
         "normal_at_0_05": false
       },
       "MonthlyCharges": {
@@ -467,10 +539,15 @@
         "kurtosis": -1.2572,
         "dagostino_k2": 11419.5288,
         "dagostino_p": 0.0,
+        "dagostino_p_fmt": "< 1e-300",
         "anderson_stat": 170.5552,
-        "anderson_p": 0.01,
+        "anderson_crit_5pct": 0.752,
+        "anderson_crit_1pct": 1.035,
+        "anderson_pvalue": 0.01,
+        "anderson_summary": "Reject H0 (0.010000; crit_5%=0.752)",
         "shapiro_n500_stat": 0.9157,
         "shapiro_n500_p": 4.496143101823945e-16,
+        "shapiro_p_fmt": "4.50e-16",
         "normal_at_0_05": false
       },
       "TotalCharges": {
@@ -479,10 +556,15 @@
         "kurtosis": -0.2293,
         "dagostino_k2": 808.5952,
         "dagostino_p": 2.6049140547884828e-176,
+        "dagostino_p_fmt": "2.60e-176",
         "anderson_stat": 346.638,
-        "anderson_p": 0.01,
+        "anderson_crit_5pct": 0.752,
+        "anderson_crit_1pct": 1.035,
+        "anderson_pvalue": 0.01,
+        "anderson_summary": "Reject H0 (0.010000; crit_5%=0.752)",
         "shapiro_n500_stat": 0.856,
         "shapiro_n500_p": 5.425304464899423e-21,
+        "shapiro_p_fmt": "5.43e-21",
         "normal_at_0_05": false
       }
     }
@@ -545,94 +627,137 @@
     "test_cum_variance_selected_pct": 81.87,
     "test_reconstruction_r2": 0.8186
   },
+  "ml_selection": {
+    "selection_criterion": "Train 5-Fold CV ROC-AUC (zero test leakage)",
+    "selected_final_model": "GradientBoosting_Tuned",
+    "consensus_pipeline_key": "LogisticRegression_Consensus_12",
+    "default_threshold": 0.5,
+    "train_oof_optimal_threshold": 0.36,
+    "threshold_comparison_test": [
+      {
+        "Threshold_Source": "Default Cutoff (0.50)",
+        "Threshold": 0.5,
+        "roc_auc": 0.8441,
+        "accuracy": 0.802,
+        "precision": 0.6667,
+        "recall": 0.508,
+        "f1": 0.5766
+      },
+      {
+        "Threshold_Source": "Train-OOF F1-Optimal (Zero Test Leakage)",
+        "Threshold": 0.36,
+        "roc_auc": 0.8441,
+        "accuracy": 0.7857,
+        "precision": 0.5804,
+        "recall": 0.6952,
+        "f1": 0.6326
+      }
+    ]
+  },
   "ml_comparison": [
-    {
-      "Model": "RandomForest_Tuned",
-      "Train_CV5_ROC_AUC": 0.8479,
-      "Test_ROC_AUC": 0.8459,
-      "Test_PR_AUC": 0.6566,
-      "Test_Accuracy": 0.802,
-      "Test_Precision": 0.669,
-      "Test_Recall": 0.5027,
-      "Test_F1": 0.574,
-      "Test_Brier": 0.1354
-    },
     {
       "Model": "GradientBoosting_Tuned",
       "Train_CV5_ROC_AUC": 0.8491,
+      "Train_CV5_Std": 0.0118,
       "Test_ROC_AUC": 0.8441,
       "Test_PR_AUC": 0.6604,
       "Test_Accuracy": 0.802,
       "Test_Precision": 0.6667,
       "Test_Recall": 0.508,
       "Test_F1": 0.5766,
-      "Test_Brier": 0.1362
+      "Test_Brier": 0.1362,
+      "Final_Fit_s": 1.097
     },
     {
-      "Model": "RandomForest_Baseline",
-      "Train_CV5_ROC_AUC": 0.8479,
-      "Test_ROC_AUC": 0.8431,
-      "Test_PR_AUC": 0.6568,
-      "Test_Accuracy": 0.8041,
-      "Test_Precision": 0.669,
-      "Test_Recall": 0.5187,
-      "Test_F1": 0.5843,
-      "Test_Brier": 0.1363
-    },
-    {
-      "Model": "LogisticRegression_Full",
-      "Train_CV5_ROC_AUC": 0.8459,
-      "Test_ROC_AUC": 0.843,
-      "Test_PR_AUC": 0.6388,
-      "Test_Accuracy": 0.797,
-      "Test_Precision": 0.6477,
-      "Test_Recall": 0.516,
-      "Test_F1": 0.5744,
-      "Test_Brier": 0.1374
+      "Model": "RandomForest_Tuned",
+      "Train_CV5_ROC_AUC": 0.8483,
+      "Train_CV5_Std": 0.0095,
+      "Test_ROC_AUC": 0.8454,
+      "Test_PR_AUC": 0.6563,
+      "Test_Accuracy": 0.8034,
+      "Test_Precision": 0.6726,
+      "Test_Recall": 0.5053,
+      "Test_F1": 0.5771,
+      "Test_Brier": 0.1356,
+      "Final_Fit_s": 1.349
     },
     {
       "Model": "GradientBoosting_Baseline",
       "Train_CV5_ROC_AUC": 0.8481,
+      "Train_CV5_Std": 0.0107,
       "Test_ROC_AUC": 0.843,
       "Test_PR_AUC": 0.6509,
       "Test_Accuracy": 0.8013,
       "Test_Precision": 0.6643,
       "Test_Recall": 0.508,
       "Test_F1": 0.5758,
-      "Test_Brier": 0.1363
+      "Test_Brier": 0.1363,
+      "Final_Fit_s": 2.004
+    },
+    {
+      "Model": "RandomForest_Baseline",
+      "Train_CV5_ROC_AUC": 0.8479,
+      "Train_CV5_Std": 0.0094,
+      "Test_ROC_AUC": 0.8431,
+      "Test_PR_AUC": 0.6568,
+      "Test_Accuracy": 0.8041,
+      "Test_Precision": 0.669,
+      "Test_Recall": 0.5187,
+      "Test_F1": 0.5843,
+      "Test_Brier": 0.1363,
+      "Final_Fit_s": 0.91
     },
     {
       "Model": "LogisticRegression_Tuned",
       "Train_CV5_ROC_AUC": 0.8459,
+      "Train_CV5_Std": 0.0119,
       "Test_ROC_AUC": 0.8429,
       "Test_PR_AUC": 0.638,
       "Test_Accuracy": 0.7991,
       "Test_Precision": 0.6532,
       "Test_Recall": 0.5187,
       "Test_F1": 0.5782,
-      "Test_Brier": 0.1374
+      "Test_Brier": 0.1374,
+      "Final_Fit_s": 0.119
+    },
+    {
+      "Model": "LogisticRegression_Full",
+      "Train_CV5_ROC_AUC": 0.8459,
+      "Train_CV5_Std": 0.012,
+      "Test_ROC_AUC": 0.843,
+      "Test_PR_AUC": 0.6388,
+      "Test_Accuracy": 0.797,
+      "Test_Precision": 0.6477,
+      "Test_Recall": 0.516,
+      "Test_F1": 0.5744,
+      "Test_Brier": 0.1374,
+      "Final_Fit_s": 0.125
     },
     {
       "Model": "HistGradientBoosting_Baseline",
       "Train_CV5_ROC_AUC": 0.8444,
+      "Train_CV5_Std": 0.0084,
       "Test_ROC_AUC": 0.8389,
       "Test_PR_AUC": 0.6508,
       "Test_Accuracy": 0.7963,
       "Test_Precision": 0.6495,
       "Test_Recall": 0.5053,
       "Test_F1": 0.5684,
-      "Test_Brier": 0.1374
+      "Test_Brier": 0.1374,
+      "Final_Fit_s": 0.354
     },
     {
-      "Model": "LogisticRegression_Consensus13",
-      "Train_CV5_ROC_AUC": 0.8419,
+      "Model": "LogisticRegression_Consensus_12",
+      "Train_CV5_ROC_AUC": 0.8429,
+      "Train_CV5_Std": 0.0123,
       "Test_ROC_AUC": 0.8384,
       "Test_PR_AUC": 0.632,
       "Test_Accuracy": 0.7956,
       "Test_Precision": 0.6405,
       "Test_Recall": 0.5241,
       "Test_F1": 0.5765,
-      "Test_Brier": 0.1392
+      "Test_Brier": 0.1392,
+      "Final_Fit_s": 0.091
     }
   ]
 }
